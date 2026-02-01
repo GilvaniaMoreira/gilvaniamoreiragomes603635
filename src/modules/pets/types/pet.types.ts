@@ -14,6 +14,7 @@ export interface FotoDto {
 export interface TutorSimplificadoDto {
     id: number;
     nome: string;
+    telefone?: string;
 }
 
 export interface PetResponseDto {

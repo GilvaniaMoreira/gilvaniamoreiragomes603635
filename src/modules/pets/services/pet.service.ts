@@ -10,5 +10,9 @@ export const petService = {
     async getById(id: number): Promise<PetResponseCompletoDto> {
         const response = await httpClient.get<PetResponseCompletoDto>(`/v1/pets/${id}`);
         return response.data;
+    },
+
+    async delete(id: number): Promise<void> {
+        await httpClient.delete(`/v1/pets/${id}`);
     }
 };

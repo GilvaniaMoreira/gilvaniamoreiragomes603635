@@ -10,6 +10,10 @@ export class PetFacade extends BaseFacade {
     async getById(id: number): Promise<PetResponseCompletoDto> {
         return petService.getById(id);
     }
+
+    async deletePet(id: number): Promise<void> {
+        return petService.delete(id);
+    }
 }
 
 export const petFacade = new PetFacade();

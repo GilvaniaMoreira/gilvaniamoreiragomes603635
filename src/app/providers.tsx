@@ -16,10 +16,14 @@ interface ProvidersProps {
     children: ReactNode
 }
 
+import { ConfirmDialogProvider } from '@/shared/components/ConfirmDialogProvider'
+
 export function Providers({ children }: ProvidersProps) {
     return (
         <QueryClientProvider client={queryClient}>
-            {children}
+            <ConfirmDialogProvider>
+                {children}
+            </ConfirmDialogProvider>
             <Toaster />
         </QueryClientProvider>
     )
