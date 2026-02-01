@@ -8,7 +8,7 @@ import { Button } from "@/shared/ui/button"
 import { Plus } from "lucide-react"
 
 export function PetsListPage() {
-    const { filters, setFilter, clearFilters } = usePetFilters()
+    const { filters, setFilters, clearFilters } = usePetFilters()
     const {
         data,
         isLoading,
@@ -48,7 +48,7 @@ export function PetsListPage() {
 
             <PetFilters
                 filters={filters}
-                onFilterChange={setFilter}
+                onFiltersChange={setFilters}
                 onClear={clearFilters}
             />
 

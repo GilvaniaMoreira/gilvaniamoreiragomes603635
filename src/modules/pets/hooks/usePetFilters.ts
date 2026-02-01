@@ -22,6 +22,7 @@ export function usePetFilters() {
     return {
         filters,
         setFilter,
+        setFilters, // Expose raw setter or a bulk update method
         clearFilters,
     };
 }

@@ -13,34 +13,36 @@ import {
 
 interface PetFiltersProps {
     filters: { nome: string; raca: string }
-    onFilterChange: (key: 'nome' | 'raca', value: string) => void
+    onFiltersChange: (filters: { nome: string; raca: string }) => void
     onClear: () => void
 }
 
 type FilterType = 'nome' | 'raca';
 
-export function PetFilters({ filters, onFilterChange, onClear }: PetFiltersProps) {
+export function PetFilters({ filters, onFiltersChange, onClear }: PetFiltersProps) {
     const [searchType, setSearchType] = useState<FilterType>('nome')
-    // Local value should reflect the active filter's value
     const [searchValue, setSearchValue] = useState(filters.nome)
     const debouncedValue = useDebounce(searchValue, 300)
 
-    // Sync local state when filters change externally (e.g. clear) - utilizing key to reset state is better, but here we can just watch filters if needed
-    // However, to avoid the lint error and cascade, we can rely on the fact that if searchType changes, we want to load the value.
-    // If filters prop changes (e.g. clear button from parent?), we might need to sync.
-    // For now, let's remove the sync effect that causes the error and handle type change explicitly in the handler.
-
-
-    // Apply filter when debounce settles
+    // Apply exclusive filter when debounce triggers OR searchType changes
     useEffect(() => {
-        const currentValue = searchType === 'nome' ? filters.nome : filters.raca
-        if (debouncedValue !== currentValue) {
-            onFilterChange(searchType, debouncedValue)
-            // Optionally clear the other filter if we want exclusive search
-            // const otherType = searchType === 'nome' ? 'raca' : 'nome';
-            // if (filters[otherType]) onFilterChange(otherType, '');
+        // Construct exclusive filter state
+        const newFilters = {
+            nome: searchType === 'nome' ? debouncedValue : '',
+            raca: searchType === 'raca' ? debouncedValue : ''
+        };
+
+        // Only update if actual changes occurred to avoid loops
+        if (newFilters.nome !== filters.nome || newFilters.raca !== filters.raca) {
+            onFiltersChange(newFilters);
         }
-    }, [debouncedValue, searchType, filters, onFilterChange])
+    }, [debouncedValue, searchType]) // Intentionally omit filters to avoid loop, we read them in check
+
+    const handleTypeChange = (value: FilterType) => {
+        setSearchType(value);
+        // Note: We DO NOT reset searchValue here. We want to persist the input text.
+        // The useEffect above [debouncedValue, searchType] will run and apply the switch.
+    }
 
     const handleClear = () => {
         setSearchValue('')
@@ -72,10 +74,7 @@ export function PetFilters({ filters, onFilterChange, onClear }: PetFiltersProps
 
             <Select
                 value={searchType}
-                onValueChange={(value: FilterType) => {
-                    setSearchType(value)
-                    setSearchValue(value === 'nome' ? filters.nome : filters.raca)
-                }}
+                onValueChange={handleTypeChange}
             >
                 <SelectTrigger className="w-[120px]">
                     <SelectValue placeholder="Buscar por" />
