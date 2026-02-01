@@ -1,6 +1,5 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
 import { useAuth } from '../hooks/useAuth';
 import { Button } from '@/shared/ui/button';
 import { Input } from '@/shared/ui/input';
@@ -13,16 +12,12 @@ import {
     FormMessage,
 } from '@/shared/ui/form';
 import { toast } from 'sonner';
-
-const formSchema = z.object({
-    username: z.string().min(1, 'Usuário é obrigatório'),
-    password: z.string().min(1, 'Senha é obrigatória'),
-});
+import { formSchema, type AuthFormData } from '../schemas/auth.schema';
 
 export function LoginForm() {
     const { login, isLoading } = useAuth();
 
-    const form = useForm<z.infer<typeof formSchema>>({
+    const form = useForm<AuthFormData>({
         resolver: zodResolver(formSchema),
         defaultValues: {
             username: '',
@@ -30,7 +25,7 @@ export function LoginForm() {
         },
     });
 
-    async function onSubmit(values: z.infer<typeof formSchema>) {
+    async function onSubmit(values: AuthFormData) {
         try {
             await login(values);
             toast.success('Login realizado com sucesso!');

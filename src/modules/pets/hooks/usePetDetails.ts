@@ -8,7 +8,7 @@ export function usePetDetails(id: number) {
     const queryClient = useQueryClient();
     const navigate = useNavigate();
 
-    const { data: pet, isLoading, error } = useQuery<PetResponseCompletoDto>({
+    const { data: pet, isLoading, error, refetch } = useQuery<PetResponseCompletoDto>({
         queryKey: ['pets', id],
         queryFn: () => petFacade.getById(id),
         enabled: !!id,
@@ -32,6 +32,7 @@ export function usePetDetails(id: number) {
         isLoading,
         error,
         deletePet: deleteMutation.mutateAsync,
-        isDeleting: deleteMutation.isPending
+        isDeleting: deleteMutation.isPending,
+        refetch
     };
 }

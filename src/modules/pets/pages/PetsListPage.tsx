@@ -1,4 +1,5 @@
 import { PageHeader } from "@/shared/components/PageHeader"
+import { useNavigate } from "react-router-dom"
 import { usePets } from "../hooks/usePets"
 import { usePetFilters } from "../hooks/usePetFilters"
 import { PetList } from "../components/PetList"
@@ -8,6 +9,7 @@ import { Button } from "@/shared/ui/button"
 import { Plus } from "lucide-react"
 
 export function PetsListPage() {
+    const navigate = useNavigate()
     const { filters, setFilters, clearFilters } = usePetFilters()
     const {
         data,
@@ -39,7 +41,7 @@ export function PetsListPage() {
                 title="Pets"
                 description="Gerencie os pets cadastrados no sistema."
                 action={
-                    <Button className="gap-2">
+                    <Button className="gap-2" onClick={() => navigate('/pets/new')}>
                         <Plus className="h-4 w-4" />
                         Novo Pet
                     </Button>
