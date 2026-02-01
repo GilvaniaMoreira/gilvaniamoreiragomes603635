@@ -3,7 +3,6 @@ import {
     SidebarContent,
     SidebarFooter,
     SidebarGroup,
-    SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
@@ -61,18 +60,8 @@ export function AppSidebar() {
     const userInitials = user?.username?.substring(0, 2).toUpperCase() || "US"
 
     return (
-        <Sidebar collapsible="icon">
-            <SidebarHeader>
-                <div className="flex items-center gap-2 px-1 py-1">
-                    <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                        <span className="font-bold">MT</span>
-                    </div>
-                    <div className="grid flex-1 text-left text-sm leading-tight transition-all group-data-[collapsible=icon]:hidden">
-                        <span className="truncate font-semibold">Pet Manager</span>
-                        <span className="truncate text-xs">Governo do Estado</span>
-                    </div>
-                </div>
-            </SidebarHeader>
+        <Sidebar collapsible="icon" className="pt-14">
+            {/* SidebarHeader removed as it is now in Navbar */}
             <SidebarContent>
                 <SidebarGroup>
                     <SidebarMenu>
