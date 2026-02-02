@@ -1,5 +1,6 @@
 import { httpClient } from '@/core/http/client';
-import type { PagedPetResponseDto, PetResponseCompletoDto, PetRequestDto, PetResponseDto, FotoDto } from '../types/pet.types';
+import type { PagedPetResponseDto, PetResponseCompletoDto, PetRequestDto, PetResponseDto } from '../types/pet.types';
+import { FotoDto } from '@/core/types/types';
 
 export const petService = {
     async getAll(params: { page?: number; size?: number; nome?: string; raca?: string }): Promise<PagedPetResponseDto> {

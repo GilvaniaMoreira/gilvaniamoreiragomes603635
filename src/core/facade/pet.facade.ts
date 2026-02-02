@@ -1,6 +1,7 @@
 import { BaseFacade } from '@/core/facade/base.facade';
 import { petService } from '@/modules/pets/services/pet.service';
-import type { PagedPetResponseDto, PetResponseCompletoDto, PetRequestDto, PetResponseDto, FotoDto } from '@/modules/pets/types/pet.types';
+import type { PagedPetResponseDto, PetResponseCompletoDto, PetRequestDto, PetResponseDto } from '@/modules/pets/types/pet.types';
+import type { FotoDto } from '@/core/types/types';
 
 export class PetFacade extends BaseFacade {
     async getAll(params: { page?: number; size?: number; nome?: string; raca?: string }): Promise<PagedPetResponseDto> {

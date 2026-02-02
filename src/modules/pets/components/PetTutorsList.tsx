@@ -29,31 +29,31 @@ export function PetTutorsList({ tutors }: PetTutorsListProps) {
     }
 
     return (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="flex flex-col gap-4">
             {tutors.map((tutor) => (
-                <Card key={tutor.id} className="hover:border-primary/50 transition-colors">
-                    <CardHeader className="flex flex-row items-center gap-4 p-4">
-                        <Avatar className="h-10 w-10">
-                            <AvatarFallback>{tutor.nome.substring(0, 2).toUpperCase()}</AvatarFallback>
-                        </Avatar>
-                        <div className="grid gap-1">
-                            <CardTitle className="text-base font-semibold leading-none">
-                                {tutor.nome}
-                            </CardTitle>
-                            <div className="flex items-center text-sm text-muted-foreground">
-                                <Phone className="mr-1 h-3 w-3" />
-                                {tutor.telefone || "Sem telefone"}
+                <div key={tutor.id} className="w-full">
+                    <Card className="hover:border-primary/50 transition-colors">
+                        <CardHeader className="flex flex-row items-center gap-4 p-4">
+                            <Avatar className="h-10 w-10">
+                                <AvatarFallback>{tutor.nome.substring(0, 2).toUpperCase()}</AvatarFallback>
+                            </Avatar>
+                            <div className="grid gap-1 flex-1">
+                                <CardTitle className="text-base font-semibold leading-none">
+                                    {tutor.nome}
+                                </CardTitle>
+                                <div className="flex items-center text-sm text-muted-foreground">
+                                    <Phone className="mr-1 h-3 w-3" />
+                                    {tutor.telefone || "Sem telefone"}
+                                </div>
                             </div>
-                        </div>
-                    </CardHeader>
-                    <CardContent className="p-4 pt-0">
-                        <Button variant="outline" size="sm" className="w-full" asChild>
-                            <Link to={`/tutors/${tutor.id}`}>
-                                Ver Detalhes
-                            </Link>
-                        </Button>
-                    </CardContent>
-                </Card>
+                            <Button variant="outline" size="sm" asChild>
+                                <Link to={`/tutors/${tutor.id}`}>
+                                    Ver Detalhes
+                                </Link>
+                            </Button>
+                        </CardHeader>
+                    </Card>
+                </div>
             ))}
         </div>
     )

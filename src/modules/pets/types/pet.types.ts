@@ -1,14 +1,10 @@
+import { FotoDto } from "@/core/types/types";
+export type { FotoDto };
+
 export interface PetRequestDto {
     nome: string;
     raca?: string;
     idade?: number;
-}
-
-export interface FotoDto {
-    id: number;
-    nome: string;
-    contentType: string;
-    url: string;
 }
 
 export interface TutorSimplificadoDto {

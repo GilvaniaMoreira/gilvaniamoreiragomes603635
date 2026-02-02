@@ -1,5 +1,7 @@
 import { useParams } from "react-router-dom"
 import { Button } from "@/shared/ui/button"
+import { ScrollArea } from "@/shared/ui/scroll-area"
+import { Card } from "@/shared/ui/card"
 import { usePetDetails } from "../hooks/usePetDetails"
 import { PetDetailsCard } from "../components/PetDetailsCard"
 import { PetTutorsList } from "../components/PetTutorsList"
@@ -56,12 +58,12 @@ export function PetDetailsPage() {
             />
 
             {/* Main Content */}
-            <div className="grid gap-8">
-                <section>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <section className="h-full">
                     <PetDetailsCard pet={pet} />
                 </section>
 
-                <section className="space-y-4">
+                <section className="space-y-4 h-full flex flex-col">
                     <div className="flex items-center justify-between">
                         <h2 className="text-xl font-semibold tracking-tight">Tutores Vinculados</h2>
                         {!pet.tutores?.length && (
@@ -70,7 +72,11 @@ export function PetDetailsPage() {
                             </Button>
                         )}
                     </div>
-                    <PetTutorsList tutors={pet.tutores || []} />
+                    <Card className="flex-1 min-h-[500px] border-dashed">
+                        <ScrollArea className="h-[500px] p-4">
+                            <PetTutorsList tutors={pet.tutores || []} />
+                        </ScrollArea>
+                    </Card>
                 </section>
             </div>
         </div>

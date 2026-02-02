@@ -7,7 +7,7 @@ interface EntityAvatarProps {
     alt: string
     fallback?: string | null
     fallbackIcon?: LucideIcon
-    size?: 'sm' | 'md' | 'lg' | 'xl'
+    size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl'
     className?: string
 }
 
@@ -15,7 +15,8 @@ const sizeClasses = {
     sm: "h-8 w-8",
     md: "h-10 w-10",
     lg: "h-14 w-14",
-    xl: "h-20 w-20"
+    xl: "h-20 w-20",
+    '2xl': "h-32 w-32"
 }
 
 export function EntityAvatar({
