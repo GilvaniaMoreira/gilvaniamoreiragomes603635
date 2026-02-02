@@ -1,8 +1,8 @@
 import type { PetResponseDto } from "../types/pet.types"
 import { PetCard } from "./PetCard"
 import { PetCardSkeleton } from "./PetCardSkeleton"
-import { useEffect, useRef } from "react"
 import { EmptyState } from "@/shared/components/EmptyState"
+import { useInfiniteScroll } from "@/shared/hooks/useInfiniteScroll"
 
 interface PetListProps {
     pets: PetResponseDto[]
@@ -13,24 +13,11 @@ interface PetListProps {
 }
 
 export function PetList({ pets, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage }: PetListProps) {
-    const observerTarget = useRef<HTMLDivElement>(null)
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                if (entries[0].isIntersecting && hasNextPage) {
-                    fetchNextPage()
-                }
-            },
-            { threshold: 0.1 }
-        )
-
-        if (observerTarget.current) {
-            observer.observe(observerTarget.current)
+    const observerTarget = useInfiniteScroll(() => {
+        if (hasNextPage) {
+            fetchNextPage()
         }
-
-        return () => observer.disconnect()
-    }, [hasNextPage, fetchNextPage])
+    })
 
     if (isLoading && pets.length === 0) {
         return (

@@ -2,13 +2,11 @@ import { useNavigate, useParams } from "react-router-dom"
 import { toast } from "sonner"
 import { PetForm } from "../components/PetForm"
 import { petFacade } from "@/core/facade/pet.facade"
-import { Card } from "@/shared/ui/card"
 import { useState } from "react"
 import { usePetDetails } from "../hooks/usePetDetails"
-import { LoadingSpinner } from "@/shared/components/LoadingSpinner"
-import { ErrorState } from "@/shared/components/ErrorState"
 import type { PetRequestDto } from "../types/pet.types"
 import type { PetFormData } from "../schemas/pet.schema"
+import { EntitySavePage } from "@/shared/components/EntitySavePage"
 
 export function PetSavePage() {
     const { id } = useParams()
@@ -64,20 +62,6 @@ export function PetSavePage() {
         }
     }
 
-    if (isEditMode && isLoading) {
-        return <LoadingSpinner />
-    }
-
-    if (isEditMode && (error || !pet)) {
-        return (
-            <ErrorState
-                title="Erro ao carregar"
-                message="Não foi possível carregar os dados do pet para edição."
-                onRetry={() => window.location.reload()}
-            />
-        )
-    }
-
     const initialData = isEditMode && pet ? {
         nome: pet.nome,
         raca: pet.raca,
@@ -86,26 +70,19 @@ export function PetSavePage() {
     } : undefined
 
     return (
-        <div className="container mx-auto max-w-2xl py-6 space-y-6">
-            <div className="space-y-2">
-                <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-                    {isEditMode ? 'Editar Pet' : 'Novo Pet'}
-                </h1>
-                <p className="text-muted-foreground">
-                    {isEditMode
-                        ? 'Atualize as informações do pet abaixo.'
-                        : 'Preencha os dados abaixo para cadastrar um novo pet.'}
-                </p>
-            </div>
-
-            <Card className="p-6">
-                <PetForm
-                    initialData={initialData}
-                    onSubmit={handleSave}
-                    isLoading={isSubmitting}
-                    submitLabel={isEditMode ? "Salvar Alterações" : "Criar Pet"}
-                />
-            </Card>
-        </div>
+        <EntitySavePage
+            title="Pet"
+            isEditMode={isEditMode}
+            isLoading={isLoading}
+            error={error}
+            onRetry={() => window.location.reload()}
+        >
+            <PetForm
+                initialData={initialData}
+                onSubmit={handleSave}
+                isLoading={isSubmitting}
+                submitLabel={isEditMode ? "Salvar Alterações" : "Criar Pet"}
+            />
+        </EntitySavePage>
     )
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLocalStorage } from '@/shared/hooks/useLocalStorage';
 
 export interface PetFiltersState {
     nome: string;
@@ -6,7 +6,7 @@ export interface PetFiltersState {
 }
 
 export function usePetFilters() {
-    const [filters, setFilters] = useState<PetFiltersState>({
+    const [filters, setFilters] = useLocalStorage<PetFiltersState>('pet-filters', {
         nome: '',
         raca: '',
     });

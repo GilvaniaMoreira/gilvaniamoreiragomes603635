@@ -1,19 +1,38 @@
-import { useState, useCallback, useRef } from "react"
+import { useState, useCallback, useRef, useEffect } from "react"
 import { Upload, X } from "lucide-react"
 import { Button } from "@/shared/ui/button"
 import { cn } from "@/core/utils/cn"
 
-interface PhotoUploadProps {
+interface EntityPhotoUploadProps {
     currentPhotoUrl?: string
     onFileSelect: (file: File | null) => void
     previewUrl?: string | null
     className?: string
+    acceptedTypes?: string[]
+    maxSizeInMB?: number
 }
 
-export function PhotoUpload({ currentPhotoUrl, onFileSelect, previewUrl: externalPreview, className }: PhotoUploadProps) {
+export function EntityPhotoUpload({
+    currentPhotoUrl,
+    onFileSelect,
+    previewUrl: externalPreview,
+    className,
+    acceptedTypes = ['image/jpeg', 'image/png', 'image/webp'],
+    maxSizeInMB = 5
+}: EntityPhotoUploadProps) {
     const [preview, setPreview] = useState<string | null>(externalPreview || currentPhotoUrl || null)
     const [isDragging, setIsDragging] = useState(false)
     const fileInputRef = useRef<HTMLInputElement>(null)
+
+    // Update preview if external props change (e.g. initial load)
+    useEffect(() => {
+        if (externalPreview !== undefined) {
+            setPreview(externalPreview)
+        } else if (currentPhotoUrl) {
+            setPreview(currentPhotoUrl)
+        }
+    }, [externalPreview, currentPhotoUrl])
+
 
     const handleDragOver = useCallback((e: React.DragEvent) => {
         e.preventDefault()
@@ -43,13 +62,12 @@ export function PhotoUpload({ currentPhotoUrl, onFileSelect, previewUrl: externa
     }, [])
 
     const validateFile = (file: File) => {
-        const validTypes = ['image/jpeg', 'image/png', 'image/webp']
-        if (!validTypes.includes(file.type)) {
-            alert("Apenas imagens JPEG, PNG ou WebP são permitidas.")
+        if (!acceptedTypes.includes(file.type)) {
+            alert(`Apenas arquivos do tipo ${acceptedTypes.join(', ')} são permitidos.`)
             return false
         }
-        if (file.size > 5 * 1024 * 1024) { // 5MB
-            alert("A imagem deve ter no máximo 5MB.")
+        if (file.size > maxSizeInMB * 1024 * 1024) {
+            alert(`O arquivo deve ter no máximo ${maxSizeInMB}MB.`)
             return false
         }
         return true
@@ -112,7 +130,7 @@ export function PhotoUpload({ currentPhotoUrl, onFileSelect, previewUrl: externa
                             <span className="font-semibold text-primary-blue">Clique para enviar</span> ou arraste e solte
                         </div>
                         <p className="text-xs text-muted-foreground">
-                            SVG, PNG, JPG ou GIF (max. 5MB)
+                            Formatos suportados: {acceptedTypes.map(t => t.split('/')[1].toUpperCase()).join(', ')} (max. {maxSizeInMB}MB)
                         </p>
                     </div>
                 )}
@@ -120,7 +138,7 @@ export function PhotoUpload({ currentPhotoUrl, onFileSelect, previewUrl: externa
                     ref={fileInputRef}
                     type="file"
                     className="hidden"
-                    accept="image/jpeg,image/png,image/webp"
+                    accept={acceptedTypes.join(',')}
                     onChange={handleFileInput}
                 />
             </div>

@@ -1,5 +1,4 @@
-import { useParams, Link } from "react-router-dom"
-import { ArrowLeft, Edit, Trash2 } from "lucide-react"
+import { useParams } from "react-router-dom"
 import { Button } from "@/shared/ui/button"
 import { usePetDetails } from "../hooks/usePetDetails"
 import { PetDetailsCard } from "../components/PetDetailsCard"
@@ -7,9 +6,13 @@ import { PetTutorsList } from "../components/PetTutorsList"
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner"
 import { ErrorState } from "@/shared/components/ErrorState"
 import { useConfirm } from "@/shared/components/ConfirmDialogProvider"
+import { EntityDetailsHeader } from "@/shared/components/EntityDetailsHeader"
+import { toast } from "sonner"
+import { useNavigate } from "react-router-dom"
 
 export function PetDetailsPage() {
     const { id } = useParams()
+    const navigate = useNavigate()
     const petId = Number(id)
     const { pet, isLoading, error, deletePet, isDeleting } = usePetDetails(petId)
     const { confirm } = useConfirm()
@@ -23,6 +26,8 @@ export function PetDetailsPage() {
             variant: "destructive"
         })) {
             await deletePet()
+            toast.success("Pet excluído com sucesso!")
+            navigate("/pets")
         }
     }
 
@@ -42,36 +47,13 @@ export function PetDetailsPage() {
 
     return (
         <div className="container mx-auto max-w-5xl py-6 space-y-8">
-            {/* Header */}
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex flex-col gap-2">
-                    <Button variant="ghost" className="w-fit pl-0 hover:bg-transparent" asChild>
-                        <Link to="/pets" className="flex items-center gap-2 text-muted-foreground hover:text-primary">
-                            <ArrowLeft className="h-4 w-4" />
-                            Voltar para lista
-                        </Link>
-                    </Button>
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900">{pet.nome}</h1>
-                </div>
-
-                <div className="flex gap-2">
-                    <Button variant="outline" asChild>
-                        <Link to={`/pets/${pet.id}/edit`}>
-                            <Edit className="mr-2 h-4 w-4" />
-                            Editar
-                        </Link>
-                    </Button>
-
-                    <Button
-                        variant="destructive"
-                        onClick={handleDelete}
-                        disabled={isDeleting}
-                    >
-                        <Trash2 className="mr-2 h-4 w-4" />
-                        {isDeleting ? "Excluindo..." : "Excluir"}
-                    </Button>
-                </div>
-            </div>
+            <EntityDetailsHeader
+                title={pet.nome}
+                backTo="/pets"
+                onEdit={() => navigate(`/pets/${pet.id}/edit`)}
+                onDelete={handleDelete}
+                isDeleting={isDeleting}
+            />
 
             {/* Main Content */}
             <div className="grid gap-8">
