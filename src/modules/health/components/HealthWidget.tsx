@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useHealth } from '../hooks/useHealth'
 import { HeartPulse, RefreshCw } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import {
@@ -7,7 +7,6 @@ import {
     PopoverContent,
     PopoverTrigger,
 } from '@/shared/ui/popover'
-import { healthService } from '@/modules/health/services/health.service'
 import { HealthCard } from './HealthCard'
 import { cn } from '@/core/utils/cn'
 
@@ -15,58 +14,22 @@ export const HealthWidget = () => {
     const [isRefreshing, setIsRefreshing] = useState(false)
     const [isOpen, setIsOpen] = useState(false)
 
-    const {
-        data: livenessData,
-        isLoading: isLivenessLoading,
-        isError: isLivenessError,
-        error: livenessError,
-        refetch: refetchLiveness,
-    } = useQuery({
-        queryKey: ['health', 'liveness'],
-        queryFn: async () => {
-            const start = Date.now()
-            const result = await healthService.checkLiveness()
-            const end = Date.now()
-            return { ...result, duration: end - start }
-        },
-        refetchInterval: 30000,
-        retry: 1,
-        enabled: isOpen, // Only fetch when open
-    })
-
-    const {
-        data: readinessData,
-        isLoading: isReadinessLoading,
-        isError: isReadinessError,
-        error: readinessError,
-        refetch: refetchReadiness,
-    } = useQuery({
-        queryKey: ['health', 'readiness'],
-        queryFn: async () => {
-            const start = Date.now()
-            const result = await healthService.checkReadiness()
-            const end = Date.now()
-            return { ...result, duration: end - start }
-        },
-        refetchInterval: 30000,
-        retry: 1,
-        enabled: isOpen, // Only fetch when open
-    })
+    const { liveness, readiness, refetchAll } = useHealth(isOpen)
 
     const handleRefresh = async () => {
         setIsRefreshing(true)
-        await Promise.all([refetchLiveness(), refetchReadiness()])
+        await refetchAll()
         setTimeout(() => setIsRefreshing(false), 500)
     }
 
     // Determine overall status color for the button
     const isHealthy =
-        livenessData?.status === 'UP' &&
-        readinessData?.status === 'UP' &&
-        !isLivenessError &&
-        !isReadinessError
+        liveness.data?.status === 'UP' &&
+        readiness.data?.status === 'UP' &&
+        !liveness.isError &&
+        !readiness.isError
 
-    const hasError = isLivenessError || isReadinessError || livenessData?.status === 'DOWN' || readinessData?.status === 'DOWN'
+    const hasError = liveness.isError || readiness.isError || liveness.data?.status === 'DOWN' || readiness.data?.status === 'DOWN'
 
     return (
         <div className="fixed bottom-4 left-4 z-50">
@@ -100,7 +63,7 @@ export const HealthWidget = () => {
                             variant="ghost"
                             size="sm"
                             onClick={handleRefresh}
-                            disabled={isRefreshing || isLivenessLoading || isReadinessLoading}
+                            disabled={isRefreshing || liveness.isLoading || readiness.isLoading}
                             className="h-8 w-8 p-0"
                         >
                             <RefreshCw className={cn("h-4 w-4", isRefreshing && "animate-spin")} />
@@ -110,21 +73,21 @@ export const HealthWidget = () => {
                     <div className="p-4 space-y-4 max-h-[60vh] overflow-y-auto">
                         <HealthCard
                             title="Liveness"
-                            data={livenessData}
-                            duration={livenessData?.duration}
-                            isLoading={isLivenessLoading}
-                            isError={isLivenessError}
-                            error={livenessError}
-                            onRetry={refetchLiveness}
+                            data={liveness.data}
+                            duration={liveness.duration}
+                            isLoading={liveness.isLoading}
+                            isError={liveness.isError}
+                            error={liveness.error}
+                            onRetry={liveness.refetch}
                         />
                         <HealthCard
                             title="Readiness"
-                            data={readinessData}
-                            duration={readinessData?.duration}
-                            isLoading={isReadinessLoading}
-                            isError={isReadinessError}
-                            error={readinessError}
-                            onRetry={refetchReadiness}
+                            data={readiness.data}
+                            duration={readiness.duration}
+                            isLoading={readiness.isLoading}
+                            isError={readiness.isError}
+                            error={readiness.error}
+                            onRetry={readiness.refetch}
                         />
                     </div>
                     <div className="p-2 border-t bg-slate-50 rounded-b-lg text-center">
