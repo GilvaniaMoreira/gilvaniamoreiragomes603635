@@ -23,7 +23,12 @@ export const HealthWidget = () => {
         refetch: refetchLiveness,
     } = useQuery({
         queryKey: ['health', 'liveness'],
-        queryFn: () => healthService.checkLiveness(),
+        queryFn: async () => {
+            const start = Date.now()
+            const result = await healthService.checkLiveness()
+            const end = Date.now()
+            return { ...result, duration: end - start }
+        },
         refetchInterval: 30000,
         retry: 1,
         enabled: isOpen, // Only fetch when open
@@ -37,7 +42,12 @@ export const HealthWidget = () => {
         refetch: refetchReadiness,
     } = useQuery({
         queryKey: ['health', 'readiness'],
-        queryFn: () => healthService.checkReadiness(),
+        queryFn: async () => {
+            const start = Date.now()
+            const result = await healthService.checkReadiness()
+            const end = Date.now()
+            return { ...result, duration: end - start }
+        },
         refetchInterval: 30000,
         retry: 1,
         enabled: isOpen, // Only fetch when open
@@ -77,7 +87,7 @@ export const HealthWidget = () => {
                     </Button>
                 </PopoverTrigger>
                 <PopoverContent
-                    className="w-[350px] md:w-[450px] p-0 mb-4 ml-4"
+                    className="w-[280px] md:w-[320px] p-0 mb-4 ml-4"
                     side="top"
                     align="start"
                 >
@@ -101,6 +111,7 @@ export const HealthWidget = () => {
                         <HealthCard
                             title="Liveness"
                             data={livenessData}
+                            duration={livenessData?.duration}
                             isLoading={isLivenessLoading}
                             isError={isLivenessError}
                             error={livenessError}
@@ -109,6 +120,7 @@ export const HealthWidget = () => {
                         <HealthCard
                             title="Readiness"
                             data={readinessData}
+                            duration={readinessData?.duration}
                             isLoading={isReadinessLoading}
                             isError={isReadinessError}
                             error={readinessError}
