@@ -4,6 +4,7 @@ import { LoadingSpinner } from "@/shared/components/LoadingSpinner"
 import { ErrorState } from "@/shared/components/ErrorState"
 import { Card } from "@/shared/ui/card"
 import { ReactNode } from "react"
+import { cn } from "@/core/utils/cn"
 
 interface EntitySavePageProps {
     title: string
@@ -13,6 +14,7 @@ interface EntitySavePageProps {
     onRetry?: () => void
     children: ReactNode
     backTo?: string
+    className?: string
 }
 
 export function EntitySavePage({
@@ -22,6 +24,7 @@ export function EntitySavePage({
     error,
     onRetry,
     children,
+    className,
 }: EntitySavePageProps) {
 
     if (isEditMode && isLoading) {
@@ -39,7 +42,7 @@ export function EntitySavePage({
     }
 
     return (
-        <div className="container mx-auto max-w-2xl py-6 space-y-6">
+        <div className={cn("container mx-auto max-w-3xl py-6 space-y-6", className)}>
             <div className="space-y-2">
                 <h1 className="text-3xl font-bold tracking-tight text-slate-900">
                     {isEditMode ? `Editar ${title}` : `Novo ${title}`}

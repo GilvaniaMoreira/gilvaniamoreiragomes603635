@@ -49,8 +49,7 @@ export function PetForm({ initialData, onSubmit, isLoading, submitLabel = "Salva
                     isLoading={isLoading}
                     submitLabel={submitLabel}
                     onCancel={() => navigate(-1)}
-                >
-                    <div className="space-y-6">
+                    photoSlot={
                         <div className="space-y-4">
                             <h3 className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
                                 Foto do Pet
@@ -61,58 +60,63 @@ export function PetForm({ initialData, onSubmit, isLoading, submitLabel = "Salva
                                 className="w-full h-full min-h-[300px]"
                             />
                         </div>
-
-                        <FormField
-                            control={form.control}
-                            name="nome"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Nome *</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder="Nome do pet" {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    }
+                    fieldsSlot={
+                        <div className="space-y-4">
                             <FormField
                                 control={form.control}
-                                name="raca"
+                                name="nome"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Raça</FormLabel>
+                                        <FormLabel>Nome *</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Raça do pet" {...field} />
+                                            <Input placeholder="Nome do pet" {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
                                 )}
                             />
 
-                            <FormField
-                                control={form.control}
-                                name="idade"
-                                render={({ field }) => (
-                                    <FormItem>
-                                        <FormLabel>Idade (anos)</FormLabel>
-                                        <FormControl>
-                                            <Input
-                                                type="number"
-                                                placeholder="Idade em anos"
-                                                {...field}
-                                                value={field.value ?? ''}
-                                                onChange={(e) => field.onChange(e.target.value)}
-                                            />
-                                        </FormControl>
-                                        <FormMessage />
-                                    </FormItem>
-                                )}
-                            />
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <FormField
+                                    control={form.control}
+                                    name="raca"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Raça</FormLabel>
+                                            <FormControl>
+                                                <Input placeholder="Raça do pet" {...field} />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+
+                                <FormField
+                                    control={form.control}
+                                    name="idade"
+                                    render={({ field }) => (
+                                        <FormItem>
+                                            <FormLabel>Idade (anos)</FormLabel>
+                                            <FormControl>
+                                                <Input
+                                                    type="number"
+                                                    placeholder="Idade em anos"
+                                                    min={1}
+                                                    max={100}
+                                                    {...field}
+                                                    value={field.value ?? ''}
+                                                    onChange={(e) => field.onChange(e.target.value)}
+                                                />
+                                            </FormControl>
+                                            <FormMessage />
+                                        </FormItem>
+                                    )}
+                                />
+                            </div>
                         </div>
-                    </div>
-                </EntityFormLayout>
+                    }
+                />
             </form>
         </Form>
     )

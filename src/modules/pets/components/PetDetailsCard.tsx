@@ -1,4 +1,3 @@
-import { Card } from "@/shared/ui/card"
 import { Badge } from "@/shared/ui/badge"
 import { PawPrint, Calendar, Info } from "lucide-react"
 import type { PetResponseCompletoDto } from "../types/pet.types"
@@ -18,7 +17,7 @@ export function PetDetailsCard({ pet }: PetDetailsCardProps) {
         {
             icon: Calendar,
             label: "Idade",
-            value: pet.idade !== undefined ? `${pet.idade} anos` : 'Não informada'
+            value: pet.idade !== null ? `${pet.idade} anos` : 'Não informada'
         }
     ]
 

@@ -1,5 +1,4 @@
 import { FotoDto } from "@/core/types/types";
-export type { FotoDto };
 
 export interface PetRequestDto {
     nome: string;

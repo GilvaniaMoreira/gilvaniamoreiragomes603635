@@ -1,3 +1,4 @@
+import { PetResponseDto } from "@/modules/pets/types/pet.types"
 import { Button } from "@/shared/ui/button"
 import { Unlink, Plus, PawPrint } from "lucide-react"
 import { EmptyState } from "@/shared/components/EmptyState"

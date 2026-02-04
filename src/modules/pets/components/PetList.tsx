@@ -1,6 +1,6 @@
 import type { PetResponseDto } from "../types/pet.types"
 import { PetCard } from "./PetCard"
-import { PetCardSkeleton } from "./PetCardSkeleton"
+import { EntityCardSkeleton } from "@/shared/components/EntityCardSkeleton"
 import { EmptyState } from "@/shared/components/EmptyState"
 import { useInfiniteScroll } from "@/shared/hooks/useInfiniteScroll"
 
@@ -23,7 +23,7 @@ export function PetList({ pets, isLoading, isFetchingNextPage, hasNextPage, fetc
         return (
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {Array.from({ length: 9 }).map((_, i) => (
-                    <PetCardSkeleton key={i} />
+                    <EntityCardSkeleton key={i} />
                 ))}
             </div>
         )
@@ -46,7 +46,7 @@ export function PetList({ pets, isLoading, isFetchingNextPage, hasNextPage, fetc
                 ))}
                 {isFetchingNextPage && (
                     Array.from({ length: 3 }).map((_, i) => (
-                        <PetCardSkeleton key={`loading-${i}`} />
+                        <EntityCardSkeleton key={`loading-${i}`} />
                     ))
                 )}
             </div>

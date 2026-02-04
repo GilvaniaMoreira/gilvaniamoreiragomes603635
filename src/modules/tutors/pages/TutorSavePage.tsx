@@ -4,7 +4,7 @@ import { TutorForm } from "../components/TutorForm"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { tutorFacade } from "@/core/facade/tutor.facade"
 import { toast } from "sonner"
-import { TutorFormValues } from "../types/tutor.types"
+import { TutorFormValues } from "../schemas/tutor.schema"
 import { maskUtils } from "@/core/utils/mask.utils"
 
 export function TutorSavePage() {
@@ -21,22 +21,9 @@ export function TutorSavePage() {
     })
 
     const mutation = useMutation({
-        mutationFn: async ({ data, photo }: { data: TutorFormValues, photo?: File }) => {
-            // Clean masks again just in case, though Form handles it.
-            // But Form was sending cleanData, wait.
-            // My implementation of TutorForm calls onSubmit with cleanData.
-            // So data here is already unmasked?
-            // "const cleanData = { ...data, telefone: maskUtils.unmask(data.telefone) ... }"
-            // Yes.
-
-            // However, the Zod schema is strictly validation.
-            // If I passed cleanData to pure Zod infer type, it matches logic.
-
+        mutationFn: async ({ data, photo, removePhoto }: { data: TutorFormValues, photo?: File, removePhoto?: boolean }) => {
             const payload = {
                 ...data,
-                // Ensure number conversion if needed? DTO says cpf is number?
-                // TutorRequestDto: cpf?: number
-                // But form handles string.
                 cpf: data.cpf ? Number(maskUtils.unmask(data.cpf)) : undefined
             }
 
@@ -47,9 +34,17 @@ export function TutorSavePage() {
                 response = await tutorFacade.create(payload)
             }
 
-            // Upload photo if selected
-            if (photo && response.id) {
-                await tutorFacade.uploadPhoto(response.id, photo)
+            // Handle Photo Actions
+            if (response.id) {
+                // If explicit remove requested and we have a photo to remove
+                if (removePhoto && initialData?.foto?.id) {
+                    await tutorFacade.deletePhoto(response.id, initialData.foto.id)
+                }
+
+                // If new photo provided, upload it (this will likely overwrite or add new)
+                if (photo) {
+                    await tutorFacade.uploadPhoto(response.id, photo)
+                }
             }
             return response
         },
@@ -70,7 +65,7 @@ export function TutorSavePage() {
 
     return (
         <EntitySavePage
-            title={isEditing ? "Editar Tutor" : "Novo Tutor"}
+            title="Tutor"
             isEditMode={isEditing}
             isLoading={isLoadingData && isEditing}
             backTo="/tutors"

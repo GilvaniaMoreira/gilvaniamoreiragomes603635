@@ -12,8 +12,8 @@ export const petSchema = z.object({
         .pipe(
             z.number()
                 .int('Idade deve ser um número inteiro')
-                .min(0, 'Idade não pode ser negativa')
-                .max(50, 'Idade inválida')
+                .min(1, 'Idade deve ser maior que 0')
+                .max(100, 'Idade máxima é 100 anos')
                 .optional()
         )
         .or(z.number().optional())

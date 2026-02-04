@@ -38,7 +38,9 @@ export const tutorService = {
     uploadPhoto: async (id: number, file: File) => {
         const formData = new FormData()
         formData.append('foto', file)
-        const { data } = await httpClient.post<{ id: number; url: string }>(`/v1/tutores/${id}/fotos`, formData)
+        const { data } = await httpClient.post<{ id: number; url: string }>(`/v1/tutores/${id}/fotos`, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+        })
         return data
     },
 

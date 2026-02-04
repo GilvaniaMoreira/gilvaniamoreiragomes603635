@@ -2,6 +2,7 @@ import { EntityCard } from "@/shared/components/EntityCard"
 import { TutorResponseDto, TutorResponseComPetsDto } from "../types/tutor.types"
 import { Edit, Trash2 } from "lucide-react"
 import { DropdownMenuItem } from "@/shared/ui/dropdown-menu"
+import { maskUtils } from "@/core/utils/mask.utils"
 
 
 interface TutorCardProps {
@@ -14,19 +15,18 @@ interface TutorCardProps {
 export function TutorCard({ tutor, onEdit, onDelete, onClick }: TutorCardProps) {
     const photoUrl = tutor.foto?.url
 
-    // Type guard or check to see if we have pet count
-    const petCount = 'pets' in tutor && Array.isArray(tutor.pets) ? tutor.pets.length : 0
+    const badges = [
+        { label: maskUtils.phone(tutor.telefone) || 'Sem telefone', variant: "secondary" as const }
+    ]
 
     return (
         <EntityCard
             title={tutor.nome}
-            subtitle={tutor.telefone} // Showing phone as subtitle
+            subtitle={tutor.email || 'Sem email'}
             imageUrl={photoUrl}
             imageAlt={`Foto de ${tutor.nome}`}
             onClick={() => onClick?.(tutor)}
-            badges={[
-                { label: `${petCount} pets`, variant: "secondary" }
-            ]}
+            badges={badges}
             actions={
                 <>
                     <DropdownMenuItem onClick={(e) => { e.stopPropagation(); onEdit(tutor) }}>

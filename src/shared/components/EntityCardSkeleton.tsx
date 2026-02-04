@@ -1,7 +1,7 @@
 import { Card, CardContent, CardFooter } from "@/shared/ui/card"
 import { Skeleton } from "@/shared/ui/skeleton"
 
-export function PetCardSkeleton() {
+export function EntityCardSkeleton() {
     return (
         <Card className="overflow-hidden rounded-xl">
             <Skeleton className="aspect-[4/3] w-full" />

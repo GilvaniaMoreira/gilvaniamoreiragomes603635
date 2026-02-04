@@ -5,11 +5,10 @@ import { TutorPetsList } from "../components/TutorPetsList"
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner"
 import { ErrorState } from "@/shared/components/ErrorState"
 import { useConfirm } from "@/shared/components/ConfirmDialogProvider"
-import { EntityProfileCard } from "@/shared/components/EntityProfileCard"
 import { Card } from "@/shared/ui/card"
-import { Phone, Mail, MapPin, FileBadge, User } from "lucide-react"
-import { maskUtils } from "@/core/utils/mask.utils"
 import { ScrollArea } from "@/shared/ui/scroll-area"
+import { TutorDetailsCard } from "../components/TutorDetailsCard"
+
 
 export function TutorDetailsPage() {
     const { id } = useParams()
@@ -25,6 +24,8 @@ export function TutorDetailsPage() {
         isUnlinking
     } = useTutorDetails(tutorId)
     const { confirm } = useConfirm()
+
+
 
     if (isLoading) {
         return (
@@ -57,7 +58,7 @@ export function TutorDetailsPage() {
     }
 
     return (
-        <div className="space-y-8 max-w-5xl mx-auto pb-10">
+        <div className="container mx-auto max-w-5xl py-6 space-y-8">
             <EntityDetailsHeader
                 title={tutor.nome}
                 subtitle="Detalhes do tutor"
@@ -69,20 +70,7 @@ export function TutorDetailsPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
                 {/* Profile Card */}
-                <EntityProfileCard
-                    title={tutor.nome}
-                    imageUrl={tutor.foto?.url}
-                    imageAlt={tutor.nome}
-                    fallbackIcon={User}
-                    badges={[<span key="role" className="text-sm text-muted-foreground">Tutor</span>]}
-                    infoItems={[
-                        { icon: Phone, label: "Telefone", value: maskUtils.phone(tutor.telefone) },
-                        ...(tutor.email ? [{ icon: Mail, label: "Email", value: tutor.email }] : []),
-                        ...(tutor.endereco ? [{ icon: MapPin, label: "Endereço", value: tutor.endereco }] : []),
-                        ...(tutor.cpf ? [{ icon: FileBadge, label: "CPF", value: maskUtils.cpf(tutor.cpf) }] : [])
-                    ]}
-                    className="mt-0"
-                />
+                <TutorDetailsCard tutor={tutor} />
 
                 {/* Linked Pets */}
                 <Card className="flex-1 min-h-[500px] border-dashed h-full flex flex-col">

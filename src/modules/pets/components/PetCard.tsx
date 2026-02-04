@@ -62,7 +62,11 @@ export function PetCard({ pet }: PetCardProps) {
             imageAlt={pet.nome}
             actions={actions}
             onClick={() => navigate(`/pets/${pet.id}`)}
-            badges={[{ label: pet.idade !== undefined ? `${pet.idade} anos` : 'Idade N/A', variant: "secondary" }]}
+            badges={
+                pet.idade !== undefined && pet.idade !== null
+                    ? [{ label: pet.idade === 1 ? '1 ano' : `${pet.idade} anos`, variant: "secondary" }]
+                    : []
+            }
         />
     )
 }
