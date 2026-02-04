@@ -11,7 +11,7 @@
         "prefix": ""
     },
     "aliases": {
-        "components": "@/shared/ui",
-        "utils": "@/core/utils"
+        "components": "src/shared/ui",
+        "utils": "@/core/utils/cn"
     }
 }

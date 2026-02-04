@@ -12,7 +12,6 @@ import {
     AvatarImage,
 } from "@/shared/ui/avatar"
 import { Button } from "@/shared/ui/button"
-import { cn } from "@/core/utils/cn"
 import { LogOut } from "lucide-react"
 import { useAuth } from "@/modules/auth/hooks/useAuth"
 
