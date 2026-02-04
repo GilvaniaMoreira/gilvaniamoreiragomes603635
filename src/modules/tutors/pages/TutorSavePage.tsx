@@ -1,7 +1,8 @@
 import { useParams, useNavigate } from "react-router-dom"
 import { EntitySavePage } from "@/shared/components/EntitySavePage"
 import { TutorForm } from "../components/TutorForm"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useTutorDetails } from "../hooks/useTutorDetails"
 import { tutorFacade } from "@/core/facade/tutor.facade"
 import { toast } from "sonner"
 import { TutorFormValues } from "../schemas/tutor.schema"
@@ -13,11 +14,7 @@ export function TutorSavePage() {
     const isEditing = !!id
     const queryClient = useQueryClient()
 
-    const { data: initialData, isLoading: isLoadingData } = useQuery({
-        queryKey: ['tutors', Number(id)],
-        queryFn: () => tutorFacade.getById(Number(id)),
-        enabled: isEditing
-    })
+    const { tutor: initialData, isLoading: isLoadingData } = useTutorDetails(Number(id))
 
     const mutation = useMutation({
         mutationFn: async ({ data, photo, removePhoto }: { data: TutorFormValues, photo?: File, removePhoto?: boolean }) => {
@@ -54,8 +51,8 @@ export function TutorSavePage() {
         }
     })
 
-    const handleSubmit = (data: TutorFormValues, photo?: File) => {
-        mutation.mutate({ data, photo })
+    const handleSubmit = (data: TutorFormValues, photo?: File, removePhoto?: boolean) => {
+        mutation.mutate({ data, photo, removePhoto })
     }
 
     return (

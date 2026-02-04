@@ -1,8 +1,8 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/shared/ui/dialog"
 import { Button } from "@/shared/ui/button"
 import { useState } from "react"
-import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query"
-import { petFacade } from "@/core/facade/pet.facade"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { usePets } from "@/modules/pets/hooks/usePets"
 import { tutorFacade } from "@/core/facade/tutor.facade"
 import { Input } from "@/shared/ui/input"
 import { Search, Plus, Loader2 } from "lucide-react"
@@ -24,15 +24,9 @@ export function LinkPetModal({ tutorId, onSuccess, trigger }: LinkPetModalProps)
     const queryClient = useQueryClient()
 
 
-    const { data, isLoading } = useInfiniteQuery({
-        queryKey: ['pets', 'link-modal', debouncedSearch],
-        queryFn: ({ pageParam = 0 }) => petFacade.getAll({
-            nome: debouncedSearch,
-            page: pageParam,
-            size: 20
-        }),
-        initialPageParam: 0,
-        getNextPageParam: (lastPage) => (lastPage.page < lastPage.pageCount - 1 ? lastPage.page + 1 : undefined),
+    const { data, isLoading } = usePets({
+        nome: debouncedSearch,
+        size: 20
     })
 
     const pets = data?.pages.flatMap(page => page.content) || []

@@ -20,7 +20,7 @@ export type { PetFormData }
 
 interface PetFormProps {
     initialData?: PetFormData & { photoUrl?: string }
-    onSubmit: (data: PetFormData, photo: File | null) => Promise<void>
+    onSubmit: (data: PetFormData, photo: File | null | undefined, removePhoto?: boolean) => Promise<void>
     isLoading?: boolean
     submitLabel?: string
 }
@@ -39,7 +39,7 @@ export function PetForm({ initialData, onSubmit, isLoading, submitLabel = "Salva
     })
 
     const handleSubmit = async (data: PetFormData) => {
-        await onSubmit(data, selectedPhoto)
+        await onSubmit(data, selectedPhoto === null ? undefined : (selectedPhoto || null), selectedPhoto === null)
     }
 
     return (
