@@ -37,9 +37,6 @@ export function TutorForm({ initialData, onSubmit, onCancel, isLoading, submitLa
     }
 
     const handleSubmit = (data: TutorFormValues) => {
-        const cleanData = {
-            ...data, // validated data
-        }
         onSubmit(data, selectedFile === null ? undefined : (selectedFile || undefined), selectedFile === null)
     }
     return (

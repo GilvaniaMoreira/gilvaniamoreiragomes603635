@@ -73,16 +73,21 @@ export function TutorDetailsPage() {
                 <TutorDetailsCard tutor={tutor} />
 
                 {/* Linked Pets */}
-                <Card className="flex-1 min-h-[500px] border-dashed h-full flex flex-col">
-                    <ScrollArea className="h-[500px] p-4 flex-1">
-                        <TutorPetsList
-                            tutorId={tutor.id}
-                            pets={tutor.pets || []}
-                            onUnlink={(petId) => unlinkPet({ petId })}
-                            isUnlinking={isUnlinking}
-                        />
-                    </ScrollArea>
-                </Card>
+                <div className="flex flex-col h-full space-y-4">
+                    <h2 className="text-xl font-semibold tracking-tight">
+                        Pets Vinculados ({tutor.pets?.length || 0})
+                    </h2>
+                    <Card className="flex-1 border-dashed h-full flex flex-col">
+                        <ScrollArea className="h-full max-h-[600px] p-4 flex-1">
+                            <TutorPetsList
+                                tutorId={tutor.id}
+                                pets={tutor.pets || []}
+                                onUnlink={(petId) => unlinkPet({ petId })}
+                                isUnlinking={isUnlinking}
+                            />
+                        </ScrollArea>
+                    </Card>
+                </div>
             </div>
         </div>
     )

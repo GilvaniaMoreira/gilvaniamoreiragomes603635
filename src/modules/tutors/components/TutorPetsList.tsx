@@ -1,6 +1,6 @@
 import { PetResponseDto } from "@/modules/pets/types/pet.types"
 import { Button } from "@/shared/ui/button"
-import { Unlink, Plus, PawPrint } from "lucide-react"
+import { Trash2, Plus, PawPrint } from "lucide-react"
 import { EmptyState } from "@/shared/components/EmptyState"
 import { LinkPetModal } from "./LinkPetModal"
 import { useConfirm } from "@/shared/components/ConfirmDialogProvider"
@@ -77,7 +77,7 @@ export function TutorPetsList({ tutorId, pets, onUnlink, isUnlinking }: TutorPet
                                         onClick={() => handleUnlink(pet.id, pet.nome)}
                                         disabled={isUnlinking}
                                     >
-                                        <Unlink className="h-4 w-4" />
+                                        <Trash2 className="h-4 w-4" />
                                     </Button>
                                 </CardHeader>
                             </Card>

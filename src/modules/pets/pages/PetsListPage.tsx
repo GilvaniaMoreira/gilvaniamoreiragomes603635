@@ -35,11 +35,13 @@ export function PetsListPage() {
         )
     }
 
+    const totalPets = data?.pages[0]?.total || 0
+
     return (
         <div className="space-y-6">
             <PageHeader
                 title="Pets"
-                description="Gerencie os pets cadastrados no sistema."
+                description={`Gerencie os ${totalPets} pets cadastrados no sistema.`}
                 action={
                     <Button className="gap-2" onClick={() => navigate('/pets/new')}>
                         <Plus className="h-4 w-4" />

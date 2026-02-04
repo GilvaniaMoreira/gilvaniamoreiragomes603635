@@ -4,6 +4,7 @@ import { Users, Phone } from "lucide-react"
 import type { TutorSimplificadoDto } from "../types/pet.types"
 import { Link } from "react-router-dom"
 import { Avatar, AvatarFallback } from "@/shared/ui/avatar"
+import { maskUtils } from "@/core/utils/mask.utils"
 
 interface PetTutorsListProps {
     tutors: TutorSimplificadoDto[]
@@ -43,7 +44,7 @@ export function PetTutorsList({ tutors }: PetTutorsListProps) {
                                 </CardTitle>
                                 <div className="flex items-center text-sm text-muted-foreground">
                                     <Phone className="mr-1 h-3 w-3" />
-                                    {tutor.telefone || "Sem telefone"}
+                                    {maskUtils.phone(tutor.telefone) || "Sem telefone"}
                                 </div>
                             </div>
                             <Button variant="outline" size="sm" asChild>

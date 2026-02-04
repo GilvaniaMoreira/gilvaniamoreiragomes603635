@@ -5,7 +5,7 @@ import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-q
 import { petFacade } from "@/core/facade/pet.facade"
 import { tutorFacade } from "@/core/facade/tutor.facade"
 import { Input } from "@/shared/ui/input"
-import { Search, Link as LinkIcon, Loader2 } from "lucide-react"
+import { Search, Plus, Loader2 } from "lucide-react"
 import { useDebounce } from "@/shared/hooks/useDebounce"
 import { toast } from "sonner"
 import { ScrollArea } from "@/shared/ui/scroll-area"
@@ -43,7 +43,7 @@ export function LinkPetModal({ tutorId, onSuccess, trigger }: LinkPetModalProps)
         onSuccess: () => {
             toast.success("Pet vinculado com sucesso!")
             queryClient.invalidateQueries({ queryKey: ['tutors', tutorId] })
-            setOpen(false)
+            // setOpen(false) // Keep open for multiple additions as requested
             onSuccess?.()
         },
         onError: () => {
@@ -105,7 +105,7 @@ export function LinkPetModal({ tutorId, onSuccess, trigger }: LinkPetModalProps)
                                         {linkMutation.isPending ? (
                                             <Loader2 className="h-4 w-4 animate-spin" />
                                         ) : (
-                                            <LinkIcon className="h-4 w-4" />
+                                            <Plus className="h-4 w-4" />
                                         )}
                                     </Button>
                                 </div>

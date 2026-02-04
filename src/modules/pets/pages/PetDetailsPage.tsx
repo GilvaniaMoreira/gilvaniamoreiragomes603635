@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom"
-import { Button } from "@/shared/ui/button"
+
 import { ScrollArea } from "@/shared/ui/scroll-area"
 import { Card } from "@/shared/ui/card"
 import { usePetDetails } from "../hooks/usePetDetails"
@@ -65,15 +65,12 @@ export function PetDetailsPage() {
 
                 <section className="space-y-4 h-full flex flex-col">
                     <div className="flex items-center justify-between">
-                        <h2 className="text-xl font-semibold tracking-tight">Tutores Vinculados</h2>
-                        {!pet.tutores?.length && (
-                            <Button variant="secondary" size="sm">
-                                Vincular Tutor
-                            </Button>
-                        )}
+                        <h2 className="text-xl font-semibold tracking-tight">
+                            Tutores Vinculados ({pet.tutores?.length || 0})
+                        </h2>
                     </div>
-                    <Card className="flex-1 min-h-[500px] border-dashed">
-                        <ScrollArea className="h-[500px] p-4">
+                    <Card className="flex-1 border-dashed">
+                        <ScrollArea className="h-full max-h-[600px] p-4">
                             <PetTutorsList tutors={pet.tutores || []} />
                         </ScrollArea>
                     </Card>

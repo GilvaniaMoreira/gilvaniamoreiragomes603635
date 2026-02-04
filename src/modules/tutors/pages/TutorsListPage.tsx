@@ -66,11 +66,13 @@ export function TutorsListPage() {
         )
     }
 
+    const totalTutors = data?.pages[0]?.total || 0
+
     return (
         <div className="space-y-6">
             <PageHeader
                 title="Tutores"
-                description="Gerencie os tutores cadastrados no sistema."
+                description={`Gerencie os ${totalTutors} tutores cadastrados no sistema.`}
                 action={
                     <Button className="gap-2" onClick={() => navigate('/tutors/new')}>
                         <Plus className="h-4 w-4" />
