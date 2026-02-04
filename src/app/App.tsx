@@ -5,12 +5,12 @@ import { LoginPage } from '@/modules/auth/pages/LoginPage'
 import { ProtectedRoute } from '@/modules/auth/components/ProtectedRoute'
 import { MainLayout } from '@/shared/layouts/MainLayout'
 import { LoadingSpinner } from '@/shared/components/LoadingSpinner'
+import { HealthWidget } from '@/modules/health/components/HealthWidget'
 import './App.css'
 
 // Lazy Load Modules
 const PetsModule = lazy(() => import('@/modules/pets'))
 const TutorsModule = lazy(() => import('@/modules/tutors'))
-const HealthModule = lazy(() => import('@/modules/health'))
 
 import { Providers } from './providers'
 
@@ -24,7 +24,6 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
               <Route path="/" element={<Navigate to="/pets" replace />} />
-              <Route path="/dashboard" element={<Navigate to="/pets" replace />} />
 
               <Route path="/pets/*" element={
                 <Suspense fallback={<LoadingSpinner />}>
@@ -38,16 +37,12 @@ function App() {
                 </Suspense>
               } />
 
-              <Route path="/health/*" element={
-                <Suspense fallback={<LoadingSpinner />}>
-                  <HealthModule />
-                </Suspense>
-              } />
             </Route>
           </Route>
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <HealthWidget />
       </BrowserRouter>
     </Providers>
   )
