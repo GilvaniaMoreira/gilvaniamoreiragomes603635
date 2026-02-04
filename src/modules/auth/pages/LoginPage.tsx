@@ -10,23 +10,20 @@ export function LoginPage() {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate('/dashboard', { replace: true }); // Or home '/'
+            navigate('/dashboard', { replace: true });
         }
     }, [isAuthenticated, navigate]);
 
     return (
         <div className="relative min-h-screen flex items-center justify-center overflow-hidden">
-            {/* Background Image - Happy Pets */}
             <div
                 className="absolute inset-0 bg-cover bg-center z-0 bg-no-repeat fixed"
                 style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2669&auto=format&fit=crop")' }}
             />
 
-            {/* Content */}
             <div className="relative z-20 w-full max-w-md px-4">
                 <Card className="w-full bg-white shadow-xl rounded-2xl border-0">
                     <CardHeader className="space-y-4 text-center pb-2">
-                        {/* Government Logo Layout */}
                         <div className="mx-auto flex flex-col items-center justify-center space-y-2">
                             <div className="h-16 w-16 bg-blue-900 rounded-lg flex items-center justify-center shadow-sm">
                                 <span className="text-white font-serif text-2xl font-bold">MT</span>

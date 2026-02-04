@@ -1,5 +1,3 @@
-// No imports needed from react-router-dom as backTo handles navigation via prop
-
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner"
 import { ErrorState } from "@/shared/components/ErrorState"
 import { Card } from "@/shared/ui/card"

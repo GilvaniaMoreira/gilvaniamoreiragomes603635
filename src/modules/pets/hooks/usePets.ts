@@ -19,7 +19,6 @@ export function usePets(params: UsePetsParams = {}) {
         },
         initialPageParam: 0,
         getNextPageParam: (lastPage) => {
-            // If current page is less than total pages - 1, return next page index
             if (lastPage.page < lastPage.pageCount - 1) {
                 return lastPage.page + 1;
             }

@@ -1,6 +1,7 @@
 import { Button } from "@/shared/ui/button"
 import { Menu } from "lucide-react"
 import { useSidebar } from "@/shared/ui/sidebar"
+import { UserNav } from "../components/UserNav"
 
 export function Navbar() {
     const { toggleSidebar } = useSidebar()
@@ -15,10 +16,12 @@ export function Navbar() {
             >
                 <Menu className="size-4" />
             </Button>
-            <div className="flex flex-col text-left text-sm leading-tight">
+            <div className="flex flex-col text-left text-sm leading-tight flex-1">
                 <span className="truncate font-semibold">Pet Manager</span>
-                <span className="truncate text-xs text-primary-foreground/80">Governo do Estado</span>
+                <span className="truncate text-xs text-primary-foreground/80">Governo do Estado do Mato Grosso</span>
             </div>
+
+            <UserNav />
         </header>
     )
 }

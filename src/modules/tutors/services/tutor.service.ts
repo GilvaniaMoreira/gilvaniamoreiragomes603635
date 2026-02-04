@@ -1,9 +1,6 @@
 import { httpClient } from "@/core/http/client"
 import { TutorRequestDto, TutorResponseDto, TutorResponseComPetsDto, PagedTutorResponseDto } from "../types/tutor.types"
 
-// Pagination structure from API (reused concept)
-
-
 interface TutorQueryParams {
     page?: number
     size?: number
@@ -45,8 +42,7 @@ export const tutorService = {
     },
 
     deletePhoto: async (id: number, fotoId: number) => {
-        // Assuming delete photo endpoint exists based on pattern if not explicitly detailed, 
-        // but verify against task-context.md: "DELETE /v1/tutores/{id}/fotos/{fotoId}" YES.
+
         await httpClient.delete(`/v1/tutores/${id}/fotos/${fotoId}`)
     },
 

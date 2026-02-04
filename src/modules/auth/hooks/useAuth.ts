@@ -14,11 +14,10 @@ export function useAuth() {
         setError(null);
         try {
             await authFacade.login(credentials);
-            // State is updated automatically via BehaviorSubject in AuthService
         } catch (err) {
             const apiError = handleApiError(err);
             setError(apiError.message);
-            throw err; // Re-throw for UI handling if needed
+            throw err;
         } finally {
             setIsLoading(false);
         }

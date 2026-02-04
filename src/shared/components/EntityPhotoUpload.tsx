@@ -24,7 +24,6 @@ export function EntityPhotoUpload({
     const [isDragging, setIsDragging] = useState(false)
     const fileInputRef = useRef<HTMLInputElement>(null)
 
-    // Update preview if external props change (e.g. initial load)
     useEffect(() => {
         if (externalPreview !== undefined) {
             setPreview(externalPreview)

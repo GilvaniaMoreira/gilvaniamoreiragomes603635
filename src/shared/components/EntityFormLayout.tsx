@@ -10,7 +10,7 @@ interface EntityFormLayoutProps {
     isLoading?: boolean
     submitLabel?: string
     onCancel: () => void
-    onSubmit?: (e: React.FormEvent) => void // Optional manual submit handler if not using form context
+    onSubmit?: (e: React.FormEvent) => void
     className?: string
 }
 
@@ -57,7 +57,7 @@ export function EntityFormLayout({
                 <Button
                     type="submit"
                     disabled={isLoading}
-                    onClick={onSubmit} // If defined, can be used. Otherwise button acts as submit for wrapping form
+                    onClick={onSubmit}
                 >
                     {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     {submitLabel}

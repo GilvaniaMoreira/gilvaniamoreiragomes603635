@@ -23,8 +23,7 @@ export function LinkPetModal({ tutorId, onSuccess, trigger }: LinkPetModalProps)
     const debouncedSearch = useDebounce(search, 300)
     const queryClient = useQueryClient()
 
-    // Query available pets (simplified, assuming backend supports filtering by "not linked" or we just show all and handle error on link)
-    // Note: API contract doesn't specify "get unlinked pets", so we just get all pets by name.
+
     const { data, isLoading } = useInfiniteQuery({
         queryKey: ['pets', 'link-modal', debouncedSearch],
         queryFn: ({ pageParam = 0 }) => petFacade.getAll({
@@ -43,7 +42,7 @@ export function LinkPetModal({ tutorId, onSuccess, trigger }: LinkPetModalProps)
         onSuccess: () => {
             toast.success("Pet vinculado com sucesso!")
             queryClient.invalidateQueries({ queryKey: ['tutors', tutorId] })
-            // setOpen(false) // Keep open for multiple additions as requested
+
             onSuccess?.()
         },
         onError: () => {

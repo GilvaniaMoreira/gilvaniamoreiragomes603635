@@ -32,7 +32,6 @@ export function useTutorDetails(id: number) {
         onSuccess: () => {
             toast.success('Pet desvinculado com sucesso!');
             queryClient.invalidateQueries({ queryKey: ['tutors', id] });
-            // Also invalidate pets list as they might status change if showed there
             queryClient.invalidateQueries({ queryKey: ['pets'] });
         },
         onError: () => {

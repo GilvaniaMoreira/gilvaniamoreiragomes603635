@@ -69,10 +69,8 @@ export function TutorDetailsPage() {
             />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                {/* Profile Card */}
                 <TutorDetailsCard tutor={tutor} />
 
-                {/* Linked Pets */}
                 <div className="flex flex-col h-full space-y-4">
                     <h2 className="text-xl font-semibold tracking-tight">
                         Pets Vinculados ({tutor.pets?.length || 0})

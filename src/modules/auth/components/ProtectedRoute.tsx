@@ -7,7 +7,6 @@ export function ProtectedRoute() {
     useSessionManager();
 
     if (isLoading) {
-        // Or a proper loading spinner component
         return <div className="flex h-screen items-center justify-center">Carregando...</div>;
     }
 

@@ -9,7 +9,7 @@ import {
     DropdownMenuContent,
     DropdownMenuTrigger,
 } from "@/shared/ui/dropdown-menu"
-import { buttonVariants } from "@/shared/ui/button"
+import { Button } from "@/shared/ui/button"
 
 export interface EntityAction {
     label: string
@@ -63,18 +63,21 @@ export function EntityCard({
             {actions && (
                 <div className={cn(
                     "absolute top-2 right-2 z-20 transition-opacity duration-200",
-                    isMenuOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                    isMenuOpen ? "opacity-100" : "opacity-100 md:opacity-0 md:group-hover:opacity-100"
                 )}>
                     <DropdownMenu onOpenChange={setIsMenuOpen}>
-                        <DropdownMenuTrigger
-                            className={cn(
-                                buttonVariants({ variant: "secondary", size: "icon" }),
-                                "h-8 w-8 rounded-full shadow-sm bg-white/90 hover:bg-white transition-opacity",
-                                "data-[state=open]:bg-white data-[state=open]:opacity-100"
-                            )}
-                        >
-                            <MoreVertical className="h-4 w-4 text-slate-700" />
-                            <span className="sr-only">Ações</span>
+                        <DropdownMenuTrigger asChild>
+                            <Button
+                                variant="secondary"
+                                size="icon"
+                                className={cn(
+                                    "h-8 w-8 rounded-full shadow-sm bg-white/90 hover:bg-white transition-opacity",
+                                    "data-[state=open]:bg-white data-[state=open]:opacity-100"
+                                )}
+                            >
+                                <MoreVertical className="h-4 w-4 text-slate-700" />
+                                <span className="sr-only">Ações</span>
+                            </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
                             {actions}

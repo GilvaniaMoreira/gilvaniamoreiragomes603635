@@ -13,7 +13,6 @@ export function TutorSavePage() {
     const isEditing = !!id
     const queryClient = useQueryClient()
 
-    // Fetch details if editing
     const { data: initialData, isLoading: isLoadingData } = useQuery({
         queryKey: ['tutors', Number(id)],
         queryFn: () => tutorFacade.getById(Number(id)),
@@ -34,14 +33,10 @@ export function TutorSavePage() {
                 response = await tutorFacade.create(payload)
             }
 
-            // Handle Photo Actions
             if (response.id) {
-                // If explicit remove requested and we have a photo to remove
                 if (removePhoto && initialData?.foto?.id) {
                     await tutorFacade.deletePhoto(response.id, initialData.foto.id)
                 }
-
-                // If new photo provided, upload it (this will likely overwrite or add new)
                 if (photo) {
                     await tutorFacade.uploadPhoto(response.id, photo)
                 }

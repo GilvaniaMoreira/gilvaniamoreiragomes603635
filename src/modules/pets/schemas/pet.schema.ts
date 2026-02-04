@@ -7,7 +7,7 @@ export const petSchema = z.object({
     raca: z.string()
         .max(50, 'Raça deve ter no máximo 50 caracteres')
         .optional(),
-    idade: z.string() // Input returns string, we transform later
+    idade: z.string()
         .transform((val) => val === '' ? undefined : Number(val))
         .pipe(
             z.number()
