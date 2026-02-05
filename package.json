@@ -1,14 +1,17 @@
 {
     "name": "pet_api_mt",
     "private": true,
-    "version": "0.0.0",
+    "version": "1.0.0",
     "type": "module",
     "scripts": {
         "dev": "vite",
         "build": "tsc -b && vite build",
         "lint": "eslint .",
         "preview": "vite preview",
-        "test": "vitest"
+        "test": "vitest",
+        "docker:build": "docker build -t pet-manager-frontend .",
+        "docker:run": "docker run -p 3000:80 pet-manager-frontend",
+        "docker:compose": "docker compose up -d"
     },
     "dependencies": {
         "@hookform/resolvers": "^3.10.0",
