@@ -11,7 +11,7 @@ import {
     FormLabel,
     FormMessage,
 } from '@/shared/ui/form';
-import { toast } from 'sonner';
+
 import { formSchema, type AuthFormData } from '../schemas/auth.schema';
 
 export function LoginForm() {
@@ -26,12 +26,7 @@ export function LoginForm() {
     });
 
     async function onSubmit(values: AuthFormData) {
-        try {
-            await login(values);
-            toast.success('Login realizado com sucesso!');
-        } catch {
-            toast.error('Falha no login. Verifique suas credenciais.');
-        }
+        await login(values);
     }
 
     return (

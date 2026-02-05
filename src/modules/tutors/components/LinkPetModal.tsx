@@ -1,13 +1,11 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/shared/ui/dialog"
 import { Button } from "@/shared/ui/button"
 import { useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { usePets } from "@/modules/pets/hooks/usePets"
-import { tutorFacade } from "@/core/facade/tutor.facade"
+import { useTutorMutations } from "../hooks/useTutorMutations"
 import { Input } from "@/shared/ui/input"
 import { Search, Plus, Loader2 } from "lucide-react"
 import { useDebounce } from "@/shared/hooks/useDebounce"
-import { toast } from "sonner"
 import { ScrollArea } from "@/shared/ui/scroll-area"
 import { EntityAvatar } from "@/shared/components/EntityAvatar"
 
@@ -22,8 +20,7 @@ export function LinkPetModal({ tutorId, linkedPetIds = [], onSuccess, trigger }:
     const [open, setOpen] = useState(false)
     const [search, setSearch] = useState('')
     const debouncedSearch = useDebounce(search, 300)
-    const queryClient = useQueryClient()
-
+    const { linkPet, isLinkingPet } = useTutorMutations()
 
     const {
         data,
@@ -37,19 +34,6 @@ export function LinkPetModal({ tutorId, linkedPetIds = [], onSuccess, trigger }:
     })
 
     const pets = data?.pages.flatMap(page => page.content).filter(pet => !linkedPetIds.includes(pet.id)) || []
-
-    const linkMutation = useMutation({
-        mutationFn: (petId: number) => tutorFacade.linkPet(tutorId, petId),
-        onSuccess: () => {
-            toast.success("Pet vinculado com sucesso!")
-            queryClient.invalidateQueries({ queryKey: ['tutors', tutorId] })
-
-            onSuccess?.()
-        },
-        onError: () => {
-            toast.error("Erro ao vincular pet. Verifique se já não está vinculado.")
-        }
-    })
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -99,10 +83,10 @@ export function LinkPetModal({ tutorId, linkedPetIds = [], onSuccess, trigger }:
                                     <Button
                                         size="sm"
                                         variant="outline"
-                                        disabled={linkMutation.isPending}
-                                        onClick={() => linkMutation.mutate(pet.id)}
+                                        disabled={isLinkingPet}
+                                        onClick={() => linkPet({ tutorId, petId: pet.id })}
                                     >
-                                        {linkMutation.isPending ? (
+                                        {isLinkingPet ? (
                                             <Loader2 className="h-4 w-4 animate-spin" />
                                         ) : (
                                             <Plus className="h-4 w-4" />

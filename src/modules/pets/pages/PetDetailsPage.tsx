@@ -3,20 +3,21 @@ import { useParams } from "react-router-dom"
 import { ScrollArea } from "@/shared/ui/scroll-area"
 import { Card } from "@/shared/ui/card"
 import { usePetDetails } from "../hooks/usePetDetails"
+import { usePetMutations } from "../hooks/usePetMutations"
 import { PetDetailsCard } from "../components/PetDetailsCard"
 import { PetTutorsList } from "../components/PetTutorsList"
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner"
 import { ErrorState } from "@/shared/components/ErrorState"
 import { useConfirm } from "@/shared/components/ConfirmDialogProvider"
 import { EntityDetailsHeader } from "@/shared/components/EntityDetailsHeader"
-import { toast } from "sonner"
 import { useNavigate } from "react-router-dom"
 
 export function PetDetailsPage() {
     const { id } = useParams()
     const navigate = useNavigate()
     const petId = Number(id)
-    const { pet, isLoading, error, deletePet, isDeleting } = usePetDetails(petId)
+    const { pet, isLoading, error } = usePetDetails(petId)
+    const { deletePet, isDeleting } = usePetMutations()
     const { confirm } = useConfirm()
 
     const handleDelete = async () => {
@@ -27,8 +28,7 @@ export function PetDetailsPage() {
             cancelText: "Cancelar",
             variant: "destructive"
         })) {
-            await deletePet()
-            toast.success("Pet excluído com sucesso!")
+            await deletePet(petId)
             navigate("/pets")
         }
     }

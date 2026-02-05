@@ -2,9 +2,9 @@ import { useNavigate } from "react-router-dom"
 import { Pencil, Trash2 } from "lucide-react"
 import { DropdownMenuItem } from "@/shared/ui/dropdown-menu"
 import { useConfirm } from "@/shared/components/ConfirmDialogProvider"
-import { petFacade } from "@/core/facade/pet.facade"
-import { toast } from "sonner"
-import { useQueryClient } from "@tanstack/react-query"
+import { usePetMutations } from "../hooks/usePetMutations"
+
+
 import { EntityCard } from "@/shared/components/EntityCard"
 import type { PetResponseDto } from "../types/pet.types"
 
@@ -15,7 +15,7 @@ interface PetCardProps {
 export function PetCard({ pet }: PetCardProps) {
     const navigate = useNavigate()
     const { confirm } = useConfirm()
-    const queryClient = useQueryClient()
+    const { deletePet } = usePetMutations()
 
     const handleEdit = () => {
         navigate(`/pets/${pet.id}/edit`)
@@ -30,14 +30,7 @@ export function PetCard({ pet }: PetCardProps) {
         })
 
         if (confirmed) {
-            try {
-                await petFacade.deletePet(pet.id)
-                toast.success("Pet excluído com sucesso!")
-                queryClient.invalidateQueries({ queryKey: ['pets'] })
-            } catch (error) {
-                console.error("Failed to delete pet", error)
-                toast.error("Erro ao excluir pet.")
-            }
+            await deletePet(pet.id)
         }
     }
 

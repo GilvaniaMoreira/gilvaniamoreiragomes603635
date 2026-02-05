@@ -1,58 +1,36 @@
-import { useParams, useNavigate } from "react-router-dom"
-import { EntitySavePage } from "@/shared/components/EntitySavePage"
-import { TutorForm } from "../components/TutorForm"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useTutorDetails } from "../hooks/useTutorDetails"
-import { tutorFacade } from "@/core/facade/tutor.facade"
-import { toast } from "sonner"
-import { TutorFormValues } from "../schemas/tutor.schema"
+import { useNavigate, useParams } from "react-router-dom"
 import { maskUtils } from "@/core/utils/mask.utils"
+import { EntitySavePage } from "@/shared/components/EntitySavePage"
+import { useTutorDetails } from "../hooks/useTutorDetails"
+import { useTutorMutations } from "../hooks/useTutorMutations"
+import { TutorForm } from "../components/TutorForm"
+import { TutorFormValues } from "../schemas/tutor.schema"
 
 export function TutorSavePage() {
     const { id } = useParams()
     const navigate = useNavigate()
     const isEditing = !!id
-    const queryClient = useQueryClient()
+
+    const { saveTutor, isCreating, isUpdating, isUploadingPhoto, isDeletingPhoto } = useTutorMutations()
+    const isSaving = isCreating || isUpdating || isUploadingPhoto || isDeletingPhoto
 
     const { tutor: initialData, isLoading: isLoadingData } = useTutorDetails(Number(id))
 
-    const mutation = useMutation({
-        mutationFn: async ({ data, photo, removePhoto }: { data: TutorFormValues, photo?: File, removePhoto?: boolean }) => {
-            const payload = {
-                ...data,
-                cpf: data.cpf ? Number(maskUtils.unmask(data.cpf)) : undefined
-            }
-
-            let response;
-            if (isEditing) {
-                response = await tutorFacade.update(Number(id), payload)
-            } else {
-                response = await tutorFacade.create(payload)
-            }
-
-            if (response.id) {
-                if (removePhoto && initialData?.foto?.id) {
-                    await tutorFacade.deletePhoto(response.id, initialData.foto.id)
-                }
-                if (photo) {
-                    await tutorFacade.uploadPhoto(response.id, photo)
-                }
-            }
-            return response
-        },
-        onSuccess: () => {
-            toast.success(isEditing ? "Tutor atualizado!" : "Tutor criado!")
-            queryClient.invalidateQueries({ queryKey: ['tutors'] })
-            navigate('/tutors')
-        },
-        onError: (error) => {
-            console.error(error)
-            toast.error("Erro ao salvar tutor.")
+    const handleSubmit = async (data: TutorFormValues, photo?: File, removePhoto?: boolean) => {
+        const payload = {
+            ...data,
+            cpf: data.cpf ? Number(maskUtils.unmask(data.cpf)) : undefined
         }
-    })
 
-    const handleSubmit = (data: TutorFormValues, photo?: File, removePhoto?: boolean) => {
-        mutation.mutate({ data, photo, removePhoto })
+        await saveTutor({
+            data: payload,
+            id: isEditing ? Number(id) : undefined,
+            photo: photo || undefined,
+            removePhoto,
+            existingPhotoId: initialData?.foto?.id
+        })
+
+        navigate('/tutors')
     }
 
     return (
@@ -66,7 +44,7 @@ export function TutorSavePage() {
                 initialData={initialData}
                 onSubmit={handleSubmit}
                 onCancel={() => navigate('/tutors')}
-                isLoading={mutation.isPending}
+                isLoading={isSaving}
                 submitLabel={isEditing ? "Salvar Alterações" : "Criar Tutor"}
             />
         </EntitySavePage>

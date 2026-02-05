@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom"
 import { useTutorDetails } from "../hooks/useTutorDetails"
+import { useTutorMutations } from "../hooks/useTutorMutations"
 import { EntityDetailsHeader } from "@/shared/components/EntityDetailsHeader"
 import { TutorPetsList } from "../components/TutorPetsList"
 import { LoadingSpinner } from "@/shared/components/LoadingSpinner"
@@ -17,15 +18,10 @@ export function TutorDetailsPage() {
     const {
         tutor,
         isLoading,
-        error,
-        deleteTutor,
-        isDeleting,
-        unlinkPet,
-        isUnlinking
+        error
     } = useTutorDetails(tutorId)
+    const { deleteTutor, isDeleting, unlinkPet, isUnlinkingPet } = useTutorMutations()
     const { confirm } = useConfirm()
-
-
 
     if (isLoading) {
         return (
@@ -53,7 +49,8 @@ export function TutorDetailsPage() {
             description: "Esta ação não pode ser desfeita. O tutor e seus vínculos serão removidos.",
             variant: "destructive"
         })) {
-            await deleteTutor()
+            await deleteTutor(tutorId)
+            navigate('/tutors')
         }
     }
 
@@ -80,8 +77,8 @@ export function TutorDetailsPage() {
                             <TutorPetsList
                                 tutorId={tutor.id}
                                 pets={tutor.pets || []}
-                                onUnlink={(petId) => unlinkPet({ petId })}
-                                isUnlinking={isUnlinking}
+                                onUnlink={(petId) => unlinkPet({ tutorId, petId })}
+                                isUnlinking={isUnlinkingPet}
                             />
                         </ScrollArea>
                     </Card>

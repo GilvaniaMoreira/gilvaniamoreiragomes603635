@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { tutorFacade } from '@/core/facade/tutor.facade';
+import { tutorService } from '@/modules/tutors/services/tutor.service';
 
 interface UseTutorsParams {
     nome?: string;
@@ -10,7 +10,7 @@ export function useTutors(params: UseTutorsParams = {}) {
     return useInfiniteQuery({
         queryKey: ['tutors', params],
         queryFn: async ({ pageParam = 0 }) => {
-            return tutorFacade.getAll({
+            return tutorService.getAll({
                 ...params,
                 page: pageParam,
                 size: params.size || 10

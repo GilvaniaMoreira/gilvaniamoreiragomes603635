@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { petFacade } from '@/core/facade/pet.facade';
+import { petService } from '@/modules/pets/services/pet.service';
 
 interface UsePetsParams {
     nome?: string;
@@ -11,7 +11,7 @@ export function usePets(params: UsePetsParams = {}) {
     return useInfiniteQuery({
         queryKey: ['pets', params],
         queryFn: async ({ pageParam = 0 }) => {
-            return petFacade.getAll({
+            return petService.getAll({
                 ...params,
                 page: pageParam,
                 size: params.size || 10

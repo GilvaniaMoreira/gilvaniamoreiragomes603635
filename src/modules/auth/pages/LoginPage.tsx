@@ -11,7 +11,7 @@ export function LoginPage() {
 
     useEffect(() => {
         if (isAuthenticated) {
-            navigate('/dashboard', { replace: true });
+            navigate('/pets', { replace: true });
         }
     }, [isAuthenticated, navigate]);
 

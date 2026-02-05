@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useAuthState } from './useAuthState';
-import { authFacade } from '@/core/facade/auth.facade';
+import { authService } from '@/modules/auth/services/auth.service';
 import type { AuthRequestDto } from '../types/auth.dto';
 import { handleApiError } from '@/core/utils/error.utils';
+import { toast } from 'sonner';
 
 export function useAuth() {
     const { user, isAuthenticated } = useAuthState();
@@ -13,9 +14,11 @@ export function useAuth() {
         setIsLoading(true);
         setError(null);
         try {
-            await authFacade.login(credentials);
+            await authService.login(credentials);
+            toast.success('Login realizado com sucesso!');
         } catch (err) {
             const apiError = handleApiError(err);
+            toast.error(apiError.message || 'Falha no login. Verifique suas credenciais.');
             setError(apiError.message);
             throw err;
         } finally {
@@ -26,7 +29,7 @@ export function useAuth() {
     const logout = async () => {
         setIsLoading(true);
         try {
-            await authFacade.logout();
+            await authService.logout();
         } catch (err) {
             console.error('Logout failed', err);
         } finally {

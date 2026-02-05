@@ -8,14 +8,14 @@ import { ErrorState } from "@/shared/components/ErrorState"
 import { Button } from "@/shared/ui/button"
 import { Plus } from "lucide-react"
 import { useConfirm } from "@/shared/components/ConfirmDialogProvider"
-import { tutorFacade } from "@/core/facade/tutor.facade"
-import { toast } from "sonner"
+import { useTutorMutations } from "../hooks/useTutorMutations"
 import { TutorResponseDto } from "../types/tutor.types"
 
 export function TutorsListPage() {
     const navigate = useNavigate()
     const { filters, setFilters, clearFilters } = useTutorFilters()
     const { confirm } = useConfirm()
+    const { deleteTutor } = useTutorMutations()
 
     const {
         data,
@@ -39,14 +39,7 @@ export function TutorsListPage() {
             description: "Esta ação não pode ser desfeita. O tutor e seus vínculos serão removidos.",
             variant: "destructive"
         })) {
-            try {
-                await tutorFacade.delete(tutor.id)
-                toast.success("Tutor removido com sucesso!")
-                refetch()
-            } catch (error) {
-                toast.error("Erro ao remover tutor.")
-                console.error(error)
-            }
+            await deleteTutor(tutor.id)
         }
     }
 
