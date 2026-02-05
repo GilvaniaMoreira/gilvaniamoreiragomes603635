@@ -13,23 +13,30 @@ import { EntityAvatar } from "@/shared/components/EntityAvatar"
 
 interface LinkPetModalProps {
     tutorId: number
+    linkedPetIds?: number[]
     onSuccess?: () => void
     trigger?: React.ReactNode
 }
 
-export function LinkPetModal({ tutorId, onSuccess, trigger }: LinkPetModalProps) {
+export function LinkPetModal({ tutorId, linkedPetIds = [], onSuccess, trigger }: LinkPetModalProps) {
     const [open, setOpen] = useState(false)
     const [search, setSearch] = useState('')
     const debouncedSearch = useDebounce(search, 300)
     const queryClient = useQueryClient()
 
 
-    const { data, isLoading } = usePets({
+    const {
+        data,
+        isLoading,
+        hasNextPage,
+        fetchNextPage,
+        isFetchingNextPage
+    } = usePets({
         nome: debouncedSearch,
         size: 20
     })
 
-    const pets = data?.pages.flatMap(page => page.content) || []
+    const pets = data?.pages.flatMap(page => page.content).filter(pet => !linkedPetIds.includes(pet.id)) || []
 
     const linkMutation = useMutation({
         mutationFn: (petId: number) => tutorFacade.linkPet(tutorId, petId),
@@ -103,6 +110,27 @@ export function LinkPetModal({ tutorId, onSuccess, trigger }: LinkPetModalProps)
                                     </Button>
                                 </div>
                             ))}
+
+                            {hasNextPage && (
+                                <div className="pt-2 flex justify-center pb-2">
+                                    <Button
+                                        variant="ghost"
+                                        size="sm"
+                                        onClick={() => fetchNextPage()}
+                                        disabled={isFetchingNextPage}
+                                        className="w-full text-muted-foreground"
+                                    >
+                                        {isFetchingNextPage ? (
+                                            <>
+                                                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                                Carregando...
+                                            </>
+                                        ) : (
+                                            "Carregar mais"
+                                        )}
+                                    </Button>
+                                </div>
+                            )}
                         </div>
                     )}
                 </ScrollArea>

@@ -35,6 +35,7 @@ export function TutorPetsList({ tutorId, pets, onUnlink, isUnlinking }: TutorPet
                 <h2 className="text-xl font-semibold text-slate-800">Pets Vinculados</h2>
                 <LinkPetModal
                     tutorId={tutorId}
+                    linkedPetIds={pets.map(p => p.id)}
                     trigger={
                         <Button variant="outline" size="sm" className="gap-2">
                             <Plus className="h-4 w-4" />
