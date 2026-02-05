@@ -16,7 +16,7 @@ interface LinkPetModalProps {
     trigger?: React.ReactNode
 }
 
-export function LinkPetModal({ tutorId, linkedPetIds = [], onSuccess, trigger }: LinkPetModalProps) {
+export function LinkPetModal({ tutorId, linkedPetIds = [], trigger }: LinkPetModalProps) {
     const [open, setOpen] = useState(false)
     const [search, setSearch] = useState('')
     const debouncedSearch = useDebounce(search, 300)
