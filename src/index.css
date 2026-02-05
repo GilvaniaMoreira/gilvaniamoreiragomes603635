@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+body,
+#root {
+  min-height: 100vh;
+  min-width: 320px;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme {
