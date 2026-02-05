@@ -11,8 +11,6 @@ export class AuthService {
 
         saveTokens(data.access_token, data.refresh_token);
 
-        // Decode user from token or fetch profile. For now, we'll create a basic user object
-        // In a real app, you might decode the JWT or call a /me endpoint
         const user: User = { username: credentials.username };
         authState.setUser(user);
 
@@ -22,8 +20,6 @@ export class AuthService {
     async logout(): Promise<void> {
         clearTokens();
         authState.clearUser();
-        // Optional: Call API to invalidate token if backend supports it
-        // await httpClient.post('/autenticacao/logout');
         window.location.href = '/login';
     }
 
