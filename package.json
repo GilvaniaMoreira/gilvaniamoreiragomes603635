@@ -9,9 +9,12 @@
         "lint": "eslint .",
         "preview": "vite preview",
         "test": "vitest",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage",
         "docker:build": "docker build -t pet-manager-frontend .",
         "docker:run": "docker run -p 3000:80 pet-manager-frontend",
-        "docker:compose": "docker compose up -d"
+        "docker:compose:up": "docker compose up -d",
+        "docker:compose:down": "docker compose down"
     },
     "dependencies": {
         "@hookform/resolvers": "^3.10.0",
@@ -47,11 +50,14 @@
         "@eslint/js": "^9.8.0",
         "@tailwindcss/vite": "^4.0.0",
         "@testing-library/dom": "^10.0.0",
+        "@testing-library/jest-dom": "^6.9.1",
         "@testing-library/react": "^16.0.0",
+        "@testing-library/user-event": "^14.6.1",
         "@types/node": "^22.1.0",
         "@types/react": "^18.3.3",
         "@types/react-dom": "^18.3.0",
         "@vitejs/plugin-react": "^4.3.1",
+        "@vitest/coverage-v8": "^2.1.9",
         "eslint": "^9.8.0",
         "eslint-plugin-react-hooks": "^5.1.0-rc.0",
         "eslint-plugin-react-refresh": "^0.4.9",
