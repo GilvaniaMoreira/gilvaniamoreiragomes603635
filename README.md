@@ -8,12 +8,11 @@ A aplicação consome a API REST pública disponível em `https://pet-manager-ap
 
 ## 👤 Dados da vaga & Inscrição
 
-Vaga: **Analista de Tecnologia
-da Informação, perfil Engenheiro da Computação (nível Sênior)**  
+Vaga: **Engenheiro da Computação - Sênior**  
 Autora: **Gilvânia Moreira Gomes**  
 CPF: 603635
 
-Número de inscrição: 123456
+Número de inscrição: 16427
 
 
 ## 🚀 Tech Stack
@@ -188,7 +187,7 @@ src/
 
 1. Clone o repositório:
 ```bash
-git clone <repository-url>
+git clone https://github.com/GilvaniaMoreira/gilvaniamoreiragomes603635
 cd pet_api_mt
 ```
 
