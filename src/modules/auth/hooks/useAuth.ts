@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuthState } from './useAuthState';
 import { authService } from '@/modules/auth/services/auth.service';
 import type { AuthRequestDto } from '../types/auth.dto';
@@ -9,6 +10,7 @@ export function useAuth() {
     const { user, isAuthenticated } = useAuthState();
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const navigate = useNavigate();
 
     const login = async (credentials: AuthRequestDto) => {
         setIsLoading(true);
@@ -30,6 +32,7 @@ export function useAuth() {
         setIsLoading(true);
         try {
             await authService.logout();
+            navigate('/login');
         } catch (err) {
             console.error('Logout failed', err);
         } finally {

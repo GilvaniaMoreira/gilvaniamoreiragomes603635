@@ -20,7 +20,6 @@ export class AuthService {
     async logout(): Promise<void> {
         clearTokens();
         authState.clearUser();
-        window.location.href = '/login';
     }
 
     async refresh(): Promise<AuthResponseDto> {
